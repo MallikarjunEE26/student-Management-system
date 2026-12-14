@@ -91,8 +91,14 @@ npm run dev
 
 ## Screenshots
 
-*(Optional: save screenshots in `docs/screenshots/` and uncomment below)*
-<!--
-![Students Page](docs/screenshots/students.png)
-![Courses Page](docs/screenshots/courses.png)
--->
+### Students Page
+![Students Page](docs/screenshots/Student.png)
+
+### Courses Page
+![Courses Page](docs/screenshots/Courses.png)
+
+### Register page
+![Register Page](docs/screenshots/Register.png)
+
+### Sign_in page
+![Sign_in Page](docs/screenshots/Sign_in.png)
