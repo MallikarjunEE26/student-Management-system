@@ -15,7 +15,7 @@ export default function Login() {
         setLoading(true);
         try {
             await login(form);
-            navigate('/students');
+            navigate('/');
         } catch (err) {
             setError(err.response?.data?.message || 'Invalid username or password');
         } finally {

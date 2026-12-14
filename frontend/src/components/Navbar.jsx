@@ -27,7 +27,11 @@ export default function Navbar() {
                     <span>SMS</span>
                 </div>
                 <div className="flex items-center gap-2">
-                    <Link to="/students" className={linkClass('/students')}>Students</Link>
+                    {isAdmin ? (
+                        <Link to="/students" className={linkClass('/students')}>Students</Link>
+                    ) : (
+                        <Link to="/profile" className={linkClass('/profile')}>My Profile</Link>
+                    )}
                     <Link to="/courses" className={linkClass('/courses')}>Courses</Link>
                 </div>
             </div>

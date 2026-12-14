@@ -44,6 +44,7 @@ public class StudentMapper {
                 .courses(courseResponses)
                 .createdAt(student.getCreatedAt())
                 .updatedAt(student.getUpdatedAt())
+                .status(student.getStatus())
                 .build();
     }
 

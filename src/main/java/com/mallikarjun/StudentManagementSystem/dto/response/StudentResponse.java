@@ -1,5 +1,6 @@
 package com.mallikarjun.StudentManagementSystem.dto.response;
 
+import com.mallikarjun.StudentManagementSystem.entity.StudentStatus;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -24,4 +25,5 @@ public class StudentResponse {
     private Set<CourseResponse> courses;
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
+    private StudentStatus status;
 }
