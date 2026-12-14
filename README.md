@@ -91,14 +91,17 @@ npm run dev
 
 ## Screenshots
 
-### Register page
-![Register Page](docs/screenshots/Register.png)
+### Register Page
+![Register Page](docs/screenshots/register-page.png)
 
-### Sign_in page
-![Sign_in Page](docs/screenshots/Sign_in.png)
+### Sign In Page
+![Sign In Page](docs/screenshots/sign-in-page.png)
 
-### Students Page
-![Students Page](docs/screenshots/Student.png)
+### Students Page (Admin)
+![Students Page](docs/screenshots/students-page.png)
+
+### My Profile Page (Student)
+![My Profile Page](docs/screenshots/my-profile-page.png)
 
 ### Courses Page
-![Courses Page](docs/screenshots/Courses.png)
+![Courses Page](docs/screenshots/courses-page.png)
