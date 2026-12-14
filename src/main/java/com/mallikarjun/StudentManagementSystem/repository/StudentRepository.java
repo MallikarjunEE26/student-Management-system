@@ -22,4 +22,7 @@ public interface StudentRepository extends JpaRepository<Student, Long> {
             "LOWER(s.lastName) LIKE LOWER(CONCAT('%', :keyword, '%')) OR " +
             "LOWER(s.email) LIKE LOWER(CONCAT('%', :keyword, '%'))")
     Page<Student> searchStudents(@Param("keyword") String keyword, Pageable pageable);
+
+    Optional<Student> findByUser_Username(String username);
+
 }

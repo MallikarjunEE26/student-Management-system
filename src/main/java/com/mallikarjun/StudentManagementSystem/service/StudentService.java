@@ -4,6 +4,7 @@ import com.mallikarjun.StudentManagementSystem.dto.request.StudentRequest;
 import com.mallikarjun.StudentManagementSystem.dto.response.StudentResponse;
 import com.mallikarjun.StudentManagementSystem.entity.Course;
 import com.mallikarjun.StudentManagementSystem.entity.Student;
+import com.mallikarjun.StudentManagementSystem.entity.StudentStatus;
 import com.mallikarjun.StudentManagementSystem.exception.DuplicateResourceException;
 import com.mallikarjun.StudentManagementSystem.exception.ResourceNotFoundException;
 import com.mallikarjun.StudentManagementSystem.mapper.StudentMapper;
@@ -30,6 +31,7 @@ public class StudentService {
             throw new DuplicateResourceException("Student already exists with email: " + request.getEmail());
         }
         Student student = studentMapper.toEntity(request);
+        student.setStatus(StudentStatus.APPROVED);
         return studentMapper.toResponse(studentRepository.save(student));
     }
 
@@ -92,4 +94,20 @@ public class StudentService {
         return courseRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Course not found with id: " + id));
     }
+
+
+
+    public StudentResponse getMyProfile(String username) {
+        Student student = studentRepository.findByUser_Username(username)
+                .orElseThrow(() -> new ResourceNotFoundException("Student profile not found for user: " + username));
+        return studentMapper.toResponse(student);
+    }
+
+    @Transactional
+    public StudentResponse updateStatus(Long id, StudentStatus status) {
+        Student student = findStudentOrThrow(id);
+        student.setStatus(status);
+        return studentMapper.toResponse(studentRepository.save(student));
+    }
+
 }

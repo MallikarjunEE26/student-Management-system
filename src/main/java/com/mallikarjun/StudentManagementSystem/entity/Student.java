@@ -1,6 +1,7 @@
 package com.mallikarjun.StudentManagementSystem.entity;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.Past;
 import lombok.*;
 
 import java.time.LocalDate;
@@ -31,7 +32,18 @@ public class Student extends BaseEntity {
 
     private String phone;
 
+    @OneToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "user_id", unique = true)
+    private User user;
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    @Builder.Default
+    private StudentStatus status = StudentStatus.PENDING;
+
+
     @Column(name = "date_of_birth")
+    @Past(message = "DOB must be in the past")
     private LocalDate dateOfBirth;
 
     @ManyToMany

@@ -4,8 +4,11 @@ import com.mallikarjun.StudentManagementSystem.dto.request.LoginRequest;
 import com.mallikarjun.StudentManagementSystem.dto.request.RegisterRequest;
 import com.mallikarjun.StudentManagementSystem.dto.response.AuthResponse;
 import com.mallikarjun.StudentManagementSystem.entity.Role;
+import com.mallikarjun.StudentManagementSystem.entity.Student;
+import com.mallikarjun.StudentManagementSystem.entity.StudentStatus;
 import com.mallikarjun.StudentManagementSystem.entity.User;
 import com.mallikarjun.StudentManagementSystem.exception.DuplicateResourceException;
+import com.mallikarjun.StudentManagementSystem.repository.StudentRepository;
 import com.mallikarjun.StudentManagementSystem.repository.UserRepository;
 import com.mallikarjun.StudentManagementSystem.security.JwtService;
 import lombok.RequiredArgsConstructor;
@@ -20,6 +23,7 @@ import org.springframework.transaction.annotation.Transactional;
 public class AuthService {
 
     private final UserRepository userRepository;
+    private final StudentRepository studentRepository;
     private final PasswordEncoder passwordEncoder;
     private final JwtService jwtService;
     private final AuthenticationManager authenticationManager;
@@ -37,10 +41,23 @@ public class AuthService {
                 .username(request.getUsername())
                 .email(request.getEmail())
                 .password(passwordEncoder.encode(request.getPassword()))
-                .role(request.getRole() != null ? request.getRole() : Role.ROLE_USER)
+                .role(Role.ROLE_USER)
                 .build();
 
         userRepository.save(user);
+
+        Student student = Student.builder()
+                .firstName(request.getFirstName())
+                .lastName(request.getLastName())
+                .email(request.getEmail())
+                .phone(request.getPhone())
+                .dateOfBirth(request.getDateOfBirth())
+                .user(user)
+                .status(StudentStatus.PENDING)
+                .build();
+
+        studentRepository.save(student);
+
         String token = jwtService.generateToken(user);
 
         return AuthResponse.builder()

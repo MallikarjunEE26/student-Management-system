@@ -3,7 +3,9 @@ package com.mallikarjun.StudentManagementSystem.controller;
 import com.mallikarjun.StudentManagementSystem.dto.ApiResponse;
 import com.mallikarjun.StudentManagementSystem.dto.request.StudentRequest;
 import com.mallikarjun.StudentManagementSystem.dto.response.StudentResponse;
+import com.mallikarjun.StudentManagementSystem.entity.StudentStatus;
 import com.mallikarjun.StudentManagementSystem.service.StudentService;
+import org.springframework.security.core.Authentication;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
@@ -70,5 +72,17 @@ public class StudentController {
             @PathVariable Long courseId) {
         StudentResponse response = studentService.unenrollCourse(studentId, courseId);
         return ResponseEntity.ok(ApiResponse.success("Student unenrolled from course successfully", response));
+    }
+
+    @GetMapping("/me")
+    public ResponseEntity<StudentResponse> getMyProfile(Authentication authentication) {
+        return ResponseEntity.ok(studentService.getMyProfile(authentication.getName()));
+    }
+
+    @PatchMapping("/{id}/status")
+    public ResponseEntity<StudentResponse> updateStatus(
+            @PathVariable Long id,
+            @RequestParam StudentStatus status) {
+        return ResponseEntity.ok(studentService.updateStatus(id, status));
     }
 }
