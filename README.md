@@ -91,8 +91,13 @@ npm run dev
 
 ## Screenshots
 
+<<<<<<< HEAD
 ### Register Page
 ![Register Page](docs/screenshots/register-page.png)
+=======
+### Register page
+![Register Page](docs/screenshots/Register%20page.png)
+>>>>>>> dd4943a (docs: fix screenshot filenames and README image links)
 
 ### Sign In Page
 ![Sign In Page](docs/screenshots/sign-in-page.png)
